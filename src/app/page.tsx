@@ -7,6 +7,7 @@ import { getServerTranslator } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/auth/cookies";
 import { getEnv } from "@/lib/cloudflare";
 import { LanguageSelector } from "@/components/language-selector";
+import { LicenseIndicator } from "@/components/license-indicator";
 import { getHomeBranding } from "./home-server-utils";
 import { HomeAuthProvider } from "./home-auth";
 import { HomeHeaderActions } from "./home-header-actions";
@@ -73,6 +74,7 @@ export default async function HomePage() {
           <div className="hidden sm:block">
             <LanguageSelector variant="text" />
           </div>
+          <LicenseIndicator />
           <HomeHeaderActions />
         </div>
       </header>
