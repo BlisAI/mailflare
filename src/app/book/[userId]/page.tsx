@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowRight, Clock3, MapPin } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { LanguageSelector } from "@/components/language-selector";
+import { AboutLink } from "@/components/about-link";
 import { useBranding } from "@/components/branding-provider";
 import { RouteLoadingBar } from "@/components/route-loading-bar";
 import type { PublicBookingEvent } from "./types";
@@ -39,6 +40,7 @@ export default function PublicBookingListPage() {
 				<div className="w-44"><LanguageSelector /></div>
 				<img src={branding.iconUrl} width={24} height={24} alt={branding.appName || "Mailflare"} />
 				<span className="truncate font-semibold">{branding.appName}</span>
+				<AboutLink />
 			</div>
 		</div>
 	</main>;

@@ -33,6 +33,8 @@
 	"navigation.close": "닫기",
 	"navigation.shortcuts": "단축키",
 	"navigation.poweredBy": "제공:",
+	"navigation.about": "정보",
+	"about.source": "소스 코드",
 	"color.blue": "파랑",
 	"color.purple": "보라",
 	"color.pink": "분홍",

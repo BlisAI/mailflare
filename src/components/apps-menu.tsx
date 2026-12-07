@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, CalendarClock, CalendarDays, HardDrive, HelpCircle, Inbox, More01, UsersRound } from "@/components/icons";
+import { ArrowRight, CalendarClock, CalendarDays, HardDrive, HelpCircle, Inbox, Info, More01, UsersRound } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { useDismissible } from "@/components/use-dismissible";
 import { headerButtonClass } from "@/components/page-header-utils";
-import { ToolbarButton } from "@/design-system";
+import { Button, ToolbarButton } from "@/design-system";
 import type { AppsMenuProps } from "./mailbox-selector-types";
 
 export function AppsMenu({ user }: AppsMenuProps) {
@@ -51,6 +51,12 @@ export function AppsMenu({ user }: AppsMenuProps) {
 						{t("account.support")}
 						<ArrowRight size={16} aria-hidden="true" className="ml-auto text-fg-muted rtl:rotate-180" />
 					</a>
+					<Button asChild variant="ghost" className="h-auto w-full justify-start gap-3 rounded-xl px-3 py-2 text-fg-secondary hover:bg-surface-muted">
+						<Link href="/about" onClick={() => setOpen(false)}>
+							<Info size={18} aria-hidden="true" />
+							{t("navigation.about")}
+						</Link>
+					</Button>
 				</div>
 			)}
 		</div>

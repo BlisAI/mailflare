@@ -36,6 +36,8 @@
 	"navigation.close": "Close",
 	"navigation.shortcuts": "Shortcuts",
 	"navigation.poweredBy": "Powered by",
+	"navigation.about": "About",
+	"about.source": "Source code",
 	"color.blue": "Blue",
 	"color.purple": "Purple",
 	"color.pink": "Pink",
