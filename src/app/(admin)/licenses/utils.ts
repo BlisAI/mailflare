@@ -3,7 +3,6 @@ import { Building2, Sparkles } from "@/components/icons";
 import type { LicensePlan } from "./types";
 import { authFetch } from "@/lib/auth/client";
 import { formatUserDate } from "@/lib/time/utils";
-import { LICENSE_STATUS_CHANGED_EVENT } from "@/lib/licenses/constants";
 import type { ActivatableLicensePlan, LicenseAction, LicenseResponse } from "./types";
 
 export const LICENSE_PLANS: LicensePlan[] = [
@@ -46,7 +45,6 @@ export async function runLicenseAction(
 	});
 	const data = (await response.json()) as LicenseResponse;
 	if (!response.ok || !data.license) throw new Error(data.error ?? defaultTranslator("licenses.requestFailed"));
-	window.dispatchEvent(new Event(LICENSE_STATUS_CHANGED_EVENT));
 	return data.license;
 }
 

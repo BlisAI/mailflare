@@ -14,17 +14,22 @@ after(() => rmSync(outDir, { recursive: true, force: true }));
 const mocks = {
 	"next/server": "export const NextResponse = { json: (body, init) => Response.json(body, init) }",
 	"drizzle-orm": "export const eq=()=>0,and=()=>0,desc=()=>0,inArray=()=>0;",
-	"@/db/schema": "const c=new Proxy({}, {get:(_,k)=>String(k)});export const users=c,domains=c,mailboxes=c;",
+	"@/db/schema": "const c=new Proxy({}, {get:(_,k)=>String(k)});export const users=c,domains=c,mailboxes=c,licenseSettings=c;",
 	"@/db": "const rows={from(){return rows},orderBy(){return Promise.resolve([{id:'u2',email:'b@example.com',name:'B',resetEmail:'private@example.org',role:'user',disabled:false,createdAt:new Date(0)}])}};export function getDb(){return {select(){return rows}}}",
 	"@/lib/auth/cookies": "export async function requireUser(){return globalThis.__actor}",
 	"@/lib/cloudflare": "export function getEnv(){return {}}",
-	"@/lib/licenses/service": "export async function getLicenseEntitlements(){return {canManageAccounts:true,accountSeatLimit:null}}",
 	"@/lib/licenses/seats": "export async function countUsedAccountSeats(){return 1}",
 	"@/lib/accounts/deletion": "export async function deleteAccounts(){}",
 	"./create": "export async function createAccountResponse(){}",
 };
 await build({
-	entryPoints: [join(root, "src/app/api/accounts/route.ts")],
+	stdin: {
+		contents: `
+			export { GET } from "@/app/api/accounts/route";
+			export { getLicenseEntitlements } from "@/lib/licenses/service";
+		`,
+		resolveDir: root,
+	},
 	outfile: join(outDir, "route.mjs"),
 	bundle: true,
 	platform: "node",
@@ -41,11 +46,30 @@ await build({
 	}],
 	logLevel: "silent",
 });
-const { GET } = await import(pathToFileURL(join(outDir, "route.mjs")).href);
-const list = async (actor) => {
+const { GET, getLicenseEntitlements } = await import(pathToFileURL(join(outDir, "route.mjs")).href);
+const requestAccounts = async (actor) => {
 	globalThis.__actor = actor;
-	return (await GET(new Request("http://localhost/api/accounts"))).json();
+	return GET(new Request("http://localhost/api/accounts"));
 };
+const list = async (actor) => (await requestAccounts(actor)).json();
+
+test("self-hosted features and unlimited accounts are available without license settings", async () => {
+	assert.deepEqual(await getLicenseEntitlements({}), {
+		canCustomizeBranding: true,
+		canManageAccounts: true,
+		canShareMailboxes: true,
+		accountSeatLimit: null,
+		canForwardEmail: true,
+	});
+	const response = await requestAccounts({ id: "a0", role: "admin", isPrimaryAdmin: true });
+	assert.equal(response.status, 200);
+	assert.deepEqual((await response.json()).seats, { limit: null, used: 1 });
+});
+
+test("the accounts endpoint still requires an authenticated administrator", async () => {
+	assert.equal((await requestAccounts(null)).status, 403);
+	assert.equal((await requestAccounts({ id: "u1", role: "user" })).status, 403);
+});
 
 test("an admin without the manage-users permission does not see recovery addresses", async () => {
 	const body = await list({ id: "a1", role: "admin", isPrimaryAdmin: false, canManageUsers: false });

@@ -5,6 +5,8 @@
 
 A self-hosted alternative to Google Workspace: **custom domain email**, **calendar, Drive, booking** and **built-in AI agents**. For people and teams who want their own mail on Cloudflare, Docker or Vercel.
 
+The BlisAI build includes unlimited accounts, shared mailboxes, booking co-hosts, custom branding, and email forwarding without commercial activation. The source for this build is available in this repository under [AGPL-3.0](LICENSE).
+
 **Don't want to manage a deployment?** Try [Mailflare Cloud](https://mailflare.co?ref=github), with high-deliverability email.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/hieunc229/mailflare) 
