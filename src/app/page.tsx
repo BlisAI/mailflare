@@ -7,7 +7,7 @@ import { getServerTranslator } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/auth/cookies";
 import { getEnv } from "@/lib/cloudflare";
 import { LanguageSelector } from "@/components/language-selector";
-import { LicenseIndicator } from "@/components/license-indicator";
+import { AboutLink } from "@/components/about-link";
 import { getHomeBranding } from "./home-server-utils";
 import { HomeAuthProvider } from "./home-auth";
 import { HomeHeaderActions } from "./home-header-actions";
@@ -74,7 +74,6 @@ export default async function HomePage() {
           <div className="hidden sm:block">
             <LanguageSelector variant="text" />
           </div>
-          <LicenseIndicator />
           <HomeHeaderActions />
         </div>
       </header>
@@ -219,6 +218,9 @@ export default async function HomePage() {
 					</div>
 				</section> */}
       </main>
+      <footer className="mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
+        <AboutLink />
+      </footer>
     </div>
     </HomeAuthProvider>
   );
